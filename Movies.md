@@ -1,4 +1,3 @@
-
 # How access to the Movies and its information?
 
 ## Access to multiple Movies
@@ -8,28 +7,28 @@ You can access to multiples moves of different forms since those that unwatched,
 $section = $server->getLibrary()->getSection('Movies');
 
 // Get multiple movies form section.
-$section->getAllMovies();                // Get all movies.
-$section->getUnwatchedMovies();          // Get all movies not unwatched.
-$section->getRecentlyReleasedMovies();   // Get movies recently released.
-$section->getRecentlyAddedMovies();      // Get movies recently added.
-$section->getRecentlyViewedMovies();     // Get movies recently viewed.
-$section->getOnDeckMovies();             // Get movies that have not been seen in less than 16 weeks.
-$section->getMoviesByYear(1983);         // Get movies released in 1993.
-$section->getMoviesByDecade(1980);       // Get movies released in 80's. 
-$section->getMoviesByContentRating('R'); // Get movies by 'R' content rating.
-$section->getMoviesByResolution('1080'); // Get movies of 1080 pixels.
-$section->getMoviesByGenre(1252);        // Get movies by genre key (id).
-$section->getMoviesByDirector(357);      // Get movies by director key (id).
-$section->getMoviesByActor(3903);        // Get movies by actor key (id).
-$section->getMoviesByCollection(13206);  // Get movies by collection key (id).
-$movies = $section->getMoviesByFirstCharacter('Q'); // Get movies that start with the letter 'Q'.
+$section->getAll();                // Get all movies.
+$section->getUnwatched();          // Get all movies not unwatched.
+$section->getRecentlyReleased();   // Get movies recently released.
+$section->getRecentlyAdded();      // Get movies recently added.
+$section->getRecentlyViewed();     // Get movies recently viewed.
+$section->getOnDeck();             // Get movies that have not been seen in less than 16 weeks.
+$section->getByYear(1983);         // Get movies released in 1993.
+$section->getByDecade(1980);       // Get movies released in 80's. 
+$section->getByContentRating('R'); // Get movies by 'R' content rating.
+$section->getByResolution('1080'); // Get movies of 1080 pixels.
+$section->getByGenre(1252);        // Get movies by genre key (id).
+$section->getByDirector(357);      // Get movies by director key (id).
+$section->getByActor(3903);        // Get movies by actor key (id).
+$section->getByCollection(13206);  // Get movies by collection key (id).
+$movies = $section->getByFirstCharacter('Q'); // Get movies that start with the letter 'Q'.
 
 foreach($movies as $movie){
 	echo $movie->getTitle();
 }
 
 // You can also get movies use the plex search engine. 
-$section->searchMovies('fly'); // Get movies by search.
+$section->search('fly'); // Get movies by search.
 ```
 ## Access to one Movie
 For get a movie in specific there is 3 forms:
@@ -38,15 +37,15 @@ For get a movie in specific there is 3 forms:
 $section = $server->getLibrary()->getSection('Movies');
 
 // Get a movie from section.
-$section->getMovie(83696); // Get movie by key (id).
-$section->getMovie('Pulp Fiction'); // Get movie by exact title.
-$section->getMovie('/library/metadata/83696'); // Get movie by API URL
+$section->get(83696); // Get movie by key (id).
+$section->get('Pulp Fiction'); // Get movie by exact title.
+$section->get('/library/metadata/83696'); // Get movie by API URL
 ```
 ## Access to Movie information
 List all functions for access of the data of a movie, more information [here](http://docs.joserick.com/phplex/Joserick/Plex/Server/Library/Section/Plex_Server_Library_Section_Movie.html).
 ```php
 // First get a movie.
-$movie = $server->getLibrary()->getSection('Movies')->getMovie('Pulp Fiction');
+$movie = $server->getLibrary()->getSection('Movies')->get('Pulp Fiction');
 
 $movie->getTitle();         // Get title of the movie.
 $movie->getTitleSort();     // Get title sort, usually is the same title.
