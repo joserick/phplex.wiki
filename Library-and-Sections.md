@@ -1,4 +1,5 @@
 
+
 # How access to Library and Sections?
 ## Access to Library
 The function 'getLibrary' gives us access movies or shows recently added or that are on deck of plex.
@@ -25,8 +26,8 @@ $library->getSection(1); // Get section by index.
 $library->getSection('TV Shows'); // Get section by name.
 ```
 
-### Access to Section Tags.
-The sections have multiples tags like genres, directors, actors and collections. 
+### Access to Section information.
+The sections have multiples data like genres, directors, actors and collections. 
 ```php
 // Get a section instantiate
 $section = $plex->getServer('my_server')->getLibrary()->getSection('Movies');
