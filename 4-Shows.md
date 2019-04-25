@@ -38,6 +38,7 @@ $show = $server->getLibrary()->getSection('TV Shows')->get('Breaking Bad');
 $show->getRatingkey(); // Get key (id)
 $show->getKey(); // Get url metadata with key
 $show->getTitle();
+$show->getTitleSort();
 $show->getYear();
 $show->getArt(); // Get backgroup image.
 $show->getThumb();
