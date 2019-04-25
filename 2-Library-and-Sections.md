@@ -40,5 +40,6 @@ foreach ($genres as $genre){
 $section->getDirectors(); // Get all directors of the section.
 $section->getActors(); // Get all actors of the section.
 $section->getCollections(); // Get all collections of the section.
+$section->getAlphabet(); // Get a list of the first character of each title of the section
 ```
 > Note: The collections let you gather related movies, For example, you might add all the James Bond movies together in a “Bond” collection, more information [here](https://support.plex.tv/articles/201273953-collections/)
